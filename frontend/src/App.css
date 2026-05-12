@@ -1,0 +1,276 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&display=swap');
+
+/* ── Reset ───────────────────────── */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ── App Background ─────────────── */
+.app {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image: url('/cybercity.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    font-family: 'Orbitron', sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+/* dark neon overlay */
+.app::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,0,0,0.75),
+            rgba(10,10,30,0.65)
+        );
+    backdrop-filter: blur(2px);
+}
+
+/* ── Glass Container ────────────── */
+.container {
+    position: relative;
+    z-index: 1;
+
+    width: 420px;
+    max-width: 92vw;
+
+    background: rgba(15, 20, 40, 0.55);
+
+    border: 1px solid rgba(0, 255, 255, 0.25);
+
+    border-radius: 18px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 0 25px rgba(0,255,255,0.25),
+        0 0 80px rgba(0,0,0,0.6);
+
+    overflow: hidden;
+}
+
+/* neon top line */
+.container::before {
+    content: '';
+    display: block;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        #00ffff,
+        #00bfff,
+        #8a2be2,
+        #ff00ff
+    );
+}
+
+/* ── Header ─────────────────────── */
+.container-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 28px;
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.container-header label {
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.container-header img {
+    width: 48px;
+    height: 48px;
+
+    filter: drop-shadow(0 0 10px cyan);
+}
+
+/* ── Content ────────────────────── */
+.container-content {
+    display: flex;
+    flex-direction: column;
+    padding: 26px;
+}
+
+/* labels */
+.container-content > label {
+    margin-top: 16px;
+    margin-bottom: 8px;
+
+    color: rgba(255,255,255,0.7);
+
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* bottom switch text */
+.container-content > label:last-child {
+    text-align: center;
+    margin-top: 20px;
+    text-transform: none;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.container-content > label:last-child span {
+    color: cyan;
+    font-weight: bold;
+}
+
+/* ── Inputs ─────────────────────── */
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-group img {
+    position: absolute;
+    left: 14px;
+
+    width: 16px;
+    opacity: 0.7;
+
+    filter: invert(1);
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+
+    padding: 13px 14px 13px 42px;
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    background: rgba(255,255,255,0.06);
+
+    color: white;
+
+    outline: none;
+
+    font-size: 14px;
+
+    transition: 0.25s ease;
+}
+
+.input-group input::placeholder {
+    color: rgba(255,255,255,0.4);
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: cyan;
+
+    box-shadow:
+        0 0 10px rgba(0,255,255,0.5);
+
+    background: rgba(255,255,255,0.08);
+}
+
+/* error state */
+.input-group input.error,
+.input-group select.error {
+    border-color: #ff3b3b;
+
+    box-shadow:
+        0 0 12px rgba(255,59,59,0.5);
+}
+
+/* ── Forgot Password ───────────── */
+.container-content p {
+    margin-top: 10px;
+
+    text-align: right;
+
+    font-size: 12px;
+
+    color: rgba(255,255,255,0.55);
+}
+
+.container-content p span {
+    color: #00ffff;
+    cursor: pointer;
+}
+
+.container-content p span:hover {
+    text-shadow: 0 0 8px cyan;
+}
+
+/* ── Button ────────────────────── */
+.container-content button {
+    margin-top: 24px;
+
+    padding: 14px;
+
+    border: none;
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        #00ffff,
+        #0077ff
+    );
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+
+    box-shadow:
+        0 0 20px rgba(0,255,255,0.45);
+}
+
+.container-content button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 30px rgba(0,255,255,0.8);
+}
+
+.container-content button:active {
+    transform: scale(0.97);
+}
+
+/* ── Footer ────────────────────── */
+.container-footer {
+    padding: 16px;
+
+    text-align: center;
+
+    border-top: 1px solid rgba(255,255,255,0.08);
+
+    color: rgba(255,255,255,0.35);
+
+    font-size: 11px;
+    letter-spacing: 2px;
+}
